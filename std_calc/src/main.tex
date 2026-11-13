@@ -1,0 +1,151 @@
+\documentclass{article}
+
+% Language setting
+% Replace `english' with e.g. `spanish' to change the document language
+\usepackage[english]{babel}
+
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Useful packages
+\usepackage{amsmath}
+\usepackage{spverbatim}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\title{Statistics and Probability in C Programming}
+\author{Lucas Pinho Alves de Oliveira}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+This is a presentation of a software code that shows the mean, the variance and the standard deviation of the values reported, all of which are present in the field of statistics and probability as measures of dispersion which are generally applied in engineering projects. 
+
+\end{abstract}
+
+\section{Introduction}
+
+Data analysis is a crucial process for decision-making in several areas, including chemical engineering. However, simply collecting data is not enough; it is necessary to transform them into useful and interpretable information. In this context, the mean, variance and standard deviation play a fundamental role.
+
+\section{Content}
+
+\subsection{The Arithmetic Mean}
+
+The arithmetic mean ($\mu$) is a statistical measure that synthesizes a set of data into a single value, representing the “central tendency” of the data. It is calculated as the sum of all values ($x_i$) divided by the number of elements (N):
+
+\[ \mu = \frac{\sum x_i}{N} \]
+
+Although the average provides an overview of the data set, it can be misleading in some cases, especially when the data is highly dispersed.
+
+\subsection{Variance and Standard Deviation}
+
+Variance ($\sigma^2$) and standard deviation ($\sigma$) are statistical measures that complement the mean, providing information about the dispersion of data around it.
+
+\subsection{Variance}
+
+The variance is defined as the mean of the squares of the differences between each value ($x_i$) and the mean ($\mu$):
+
+\[ \sigma^2 = \frac{\sum(x_i - \mu)^2}{N} \]
+
+The smaller the variance, the closer the values are to the mean. On the other hand, a high variance indicates that the values are more dispersed.
+
+\subsection{Standard deviation}
+
+The standard deviation is the square root of the variance, providing a measure in units comparable to the original data. It represents the average distance between the values and the mean:
+
+\[ \sigma = \sqrt{\sigma^2} \]
+
+A low standard deviation indicates reliable data, with the mean being a good representative of the set. A high standard deviation indicates that the mean may not be a good representative of the data, requiring caution in its interpretation.
+
+\subsection{Interpretation and Applications}
+
+The interpretation of the mean, variance and standard deviation varies according to the context of the analysis. In chemical engineering, these measurements can be used to:
+
+\begin{itemize}
+\item Analysis of experiment results: Evaluate the reliability of the results and determine whether the conclusions of the experiment are valid.
+\item Quality control: Monitor the quality of a process and identify possible problems.
+\item Comparison of different methods: Compare the efficiency of different analysis or production methods.
+\end{itemize}
+
+\section{C Code}
+
+\begin{spverbatim}
+#include <stdio.h>
+#include <math.h>
+
+void operations() {
+    float Value[99];
+    int Num, i;
+    float mean = 0, var = 0, DP = 0, sum = 0, sum_var = 0;
+    int scanf_result;
+
+    printf("\nEnter the number of values: ");
+    scanf_result = scanf("%d", &Num);
+    if (scanf_result != 1 || Num <= 0 || Num > 99) {
+        printf("Invalid entry for number of values. Please enter a positive integer less than or equal to 99.\n");
+        return;
+    }
+    while (getchar() != '\n');
+
+    printf("\nEnter %d values, pressing the enter key after each value:\n", Num);
+    for (i = 0; i < Num; i++) {
+        printf("Value %d: ", i + 1);
+        while (scanf("%f", &Value[i]) != 1) {
+            printf("Invalid input. Please enter a numeric value.\n");
+            while (getchar() != '\n');
+            printf("Value %d: ", i + 1);
+        }
+        sum += Value[i];
+    }
+
+    mean = sum / (float)Num;
+
+    for (i = 0; i < Num; i++) {
+        float difer = Value[i] - mean;
+        sum_var += pow(difer, 2);
+    }
+  
+    var = sum_var / (float)Num;
+    DP = sqrt(var);
+    
+    printf("\nMean = %.2f\n", mean);
+    printf("Variance = %.2f\n", var);
+    printf("Standard Deviation = %.2f\n", DP);
+}
+
+int main() {
+    char input = 'y';
+    int scanf_result;
+
+    printf("\n*************************************");
+    printf("\n*         AWESOME CALCULATOR        *");
+    printf("\n*************************************\n");
+
+    do {
+        printf("\nWould you like to do an operation?\n\"Y\" = Yes\t\"N\" = No\n");
+        scanf_result = scanf(" %c", &input);
+        if (scanf_result != 1 || (input != 'y' && input != 'Y' && input != 'n' && input != 'N')) {
+            printf("Invalid input. Please enter 'Y' or 'N'.\n");
+            input = 'y';
+            while (getchar() != '\n');
+            continue;
+        }
+        if (input == 'y' || input == 'Y') {
+            operations();
+        }
+    } while (input == 'y' || input == 'Y');
+    
+    printf("\nThe program ended");
+    
+    return 0;
+}
+\end{spverbatim}
+
+\section{Final Considerations}
+
+The mean, variance and standard deviation are essential statistical tools for data analysis in chemical engineering. By using these measures together, you can gain a more complete understanding of the data and make more informed and accurate decisions.
+
+\end{document}

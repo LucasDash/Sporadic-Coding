@@ -1,2 +1,2 @@
-# Studies-and-Exercises
-C Programming activities that I did at the college
+# Coding
+Here are some programming exercises that I have been doing throughout since I was in college.
